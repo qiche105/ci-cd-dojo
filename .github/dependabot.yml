@@ -7,6 +7,12 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: development
+        # 主版本升級不併入群組，改為各別 PR，避免單一不相容套件卡住整包更新
+        update-types: ["minor", "patch"]
+    ignore:
+      # typescript-eslint 尚未支援 TS 7（peer: typescript <6.1.0），待上游支援後再移除
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
