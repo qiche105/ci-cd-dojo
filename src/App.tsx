@@ -149,6 +149,7 @@ export default function App() {
             className="secondary-button"
             onClick={handleExportCsv}
             disabled={!reportMonth}
+            hidden
           >
             匯出月報表（CSV）
           </button>
