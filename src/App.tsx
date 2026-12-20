@@ -62,6 +62,7 @@ export default function App() {
 
   const totalAmount = expenses.reduce((sum, entry) => sum + entry.amount, 0)
   const monthlySummary = summarizeMonthlyExpenses(expenses, reportMonth)
+  const isStaging = import.meta.env.VITE_APP_ENV === 'staging'
 
   const handleExportCsv = () => {
     if (!reportMonth) return
@@ -70,6 +71,11 @@ export default function App() {
 
   return (
     <main className="container">
+      {isStaging && (
+        <div role="status" className="env-banner">
+          預演環境
+        </div>
+      )}
       <h1>本地記帳</h1>
 
       <section aria-labelledby="add-expense-heading" className="card">
