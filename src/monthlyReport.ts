@@ -27,7 +27,7 @@ export function summarizeMonthlyExpenses(
   }
 }
 
-function escapeCsvCell(value: number): string {
+function escapeCsvCell(value: string): string {
   if (/[",\r\n]/.test(value)) {
     return `"${value.replace(/"/g, '""')}"`
   }
