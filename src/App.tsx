@@ -5,10 +5,17 @@ import {
   STORAGE_KEY,
   type Expense,
 } from './expenses.ts'
+import {
+  downloadMonthlyReportCsv,
+  summarizeMonthlyExpenses,
+} from './monthlyReport.ts'
 
 export default function App() {
   const [expenses, setExpenses] = useState<Expense[]>(() => loadExpenses())
   const [date, setDate] = useState<string>(() => getTodayDateString())
+  const [reportMonth, setReportMonth] = useState<string>(() =>
+    getTodayDateString().slice(0, 7),
+  )
   const [item, setItem] = useState<string>('')
   const [amount, setAmount] = useState<string>('')
   const [error, setError] = useState<string>('')
@@ -54,6 +61,12 @@ export default function App() {
   }
 
   const totalAmount = expenses.reduce((sum, entry) => sum + entry.amount, 0)
+  const monthlySummary = summarizeMonthlyExpenses(expenses, reportMonth)
+
+  const handleExportCsv = () => {
+    if (!reportMonth) return
+    downloadMonthlyReportCsv(expenses, reportMonth)
+  }
 
   return (
     <main className="container">
@@ -107,6 +120,33 @@ export default function App() {
 
           <button type="submit">新增支出</button>
         </form>
+      </section>
+
+      <section aria-labelledby="monthly-report-heading" className="card">
+        <h2 id="monthly-report-heading">匯出月報表（CSV）</h2>
+        <div className="report-controls">
+          <div className="field">
+            <label htmlFor="report-month">選擇月份</label>
+            <input
+              id="report-month"
+              type="month"
+              value={reportMonth}
+              onChange={(e) => setReportMonth(e.target.value)}
+            />
+          </div>
+          <p className="report-summary">
+            {reportMonth} 共 {monthlySummary.expenses.length} 筆，小計：NT${' '}
+            {monthlySummary.total.toLocaleString('zh-TW')}
+          </p>
+          <button
+            type="button"
+            className="secondary-button"
+            onClick={handleExportCsv}
+            disabled={!reportMonth}
+          >
+            匯出月報表（CSV）
+          </button>
+        </div>
       </section>
 
       <section aria-labelledby="expense-list-heading" className="card">
