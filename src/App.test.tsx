@@ -1,6 +1,6 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App.tsx'
 import { STORAGE_KEY } from './expenses.ts'
 
@@ -11,6 +11,7 @@ describe('本地記帳 App', () => {
 
   afterEach(() => {
     cleanup()
+    vi.unstubAllEnvs()
   })
 
   it('初始狀態無紀錄時應顯示空清單提示', () => {
@@ -55,5 +56,19 @@ describe('本地記帳 App', () => {
     await user.click(screen.getByRole('button', { name: '新增支出' }))
 
     expect(screen.getByRole('alert')).toHaveTextContent('請輸入品項')
+  })
+
+  it('當 VITE_APP_ENV 為 staging 時應顯示預演環境橫幅', () => {
+    vi.stubEnv('VITE_APP_ENV', 'staging')
+    render(<App />)
+
+    expect(screen.getByRole('status')).toHaveTextContent('預演環境')
+  })
+
+  it('當 VITE_APP_ENV 為 production 時應隱藏預演環境橫幅', () => {
+    vi.stubEnv('VITE_APP_ENV', 'production')
+    render(<App />)
+
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })
 })
