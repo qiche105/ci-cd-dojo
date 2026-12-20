@@ -55,7 +55,7 @@ describe('summarizeMonthlyExpenses', () => {
     })
 
     const noMatchExpenses: Expense[] = [
-      { id: '1', date: '2026-11-10', item: '便當', amount: 110 },
+      { id: '1', date: '2026-11-10', item: '便當', amount: 120 },
     ]
     const noMatchResult = summarizeMonthlyExpenses(noMatchExpenses, '2026-12')
     expect(noMatchResult).toEqual({
